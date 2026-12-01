@@ -352,5 +352,173 @@ namespace Yakir
             }
             return min;
         }
+
+        public static void Sortedstack(Stack<int> stk)
+        {
+            Stack<int> newStk = new Stack<int>();
+
+            while (!stk.IsEmpty())
+            {
+                int min = MinNInStack(stk);
+                newStk.Push(min);
+            }
+
+            while (!newStk.IsEmpty())
+            {
+                stk.Push(newStk.Pop());
+            }
+        }
+
+        public static string Decode(string str)
+        {
+            Stack<char> stk = new Stack<char>();
+            string result = "";
+
+            for (int i = 0; i < str.Length; i++)
+            {
+                stk.Push(str[i]);
+
+                if ((i + 1) % 5 == 0)
+                {
+                    while (!stk.IsEmpty())
+                    {
+                        result += stk.Pop();
+                    }
+                }
+            }
+
+            while (!stk.IsEmpty())
+            {
+                result += stk.Pop();
+            }
+
+            return result;
+        }
+
+        public static int LongestSequence(Stack<int> stk)
+        {
+            Stack<int> temp = CopyStack(stk);
+
+            if (temp.IsEmpty())
+            {
+                return 0;
+            }
+
+            int count = 1;
+            int max = 1;
+            int prev = temp.Pop();
+
+            while (!temp.IsEmpty())
+            {
+                int current = temp.Pop();
+
+                if (current == prev - 1)
+                {
+                    count++;
+                }
+
+                else
+                {
+                    count = 1;
+                }
+
+                if (count > max)
+                {
+                    max = count;
+                }
+
+                prev = current;
+            }
+
+            return max;
+        }
+
+        public class HanoiTowers
+        {
+            private Stack<int>[] poles;
+            private int numOfDiscs;
+
+            public HanoiTowers(int numOfDiscs)
+            {
+                if (numOfDiscs < 3 || numOfDiscs > 10)
+                {
+                    numOfDiscs = 3;
+                }
+
+                this.numOfDiscs = numOfDiscs;
+
+                poles = new Stack<int>[3];
+
+                for (int i = 0; i < 3; i++)
+                {
+                    poles[i] = new Stack<int>();
+                }
+
+                for (int i = numOfDiscs; i >= 1; i--)
+                {
+                    poles[0].Push(i);
+                }
+            }
+
+            public bool MoveDisc(int fromPoleNum, int toPoleNum)
+            {
+                Stack<int> from = poles[fromPoleNum - 1];
+                Stack<int> to = poles[toPoleNum - 1];
+
+                if (from.IsEmpty())
+                {
+                    return false;
+                }
+
+                if (to.IsEmpty() || from.Top() < to.Top())
+                {
+                    to.Push(from.Pop());
+                    return true;
+                }
+
+                return false;
+            }
+
+            public int GetNumOfDiscs()
+            {
+                return this.numOfDiscs;
+            }
+
+            public int GetNumOfDiscs(int poleNum)
+            {
+                Stack<int> stk = poles[poleNum - 1];
+                Stack<int> temp = new Stack<int>();
+
+                int count = 0;
+
+                while (!stk.IsEmpty())
+                {
+                    temp.Push(stk.Pop());
+                    count++;
+                }
+
+                while (!temp.IsEmpty())
+                {
+                    stk.Push(temp.Pop());
+                }
+
+                return count;
+            }
+
+            public int GetSizeTopDisc(int poleNum)
+            {
+                if (poles[poleNum - 1].IsEmpty())
+                {
+                    return 0;
+                }
+
+                return poles[poleNum - 1].Top();
+            }
+
+            public bool IsEmpty(int poleNum)
+            {
+                return poles[poleNum - 1].IsEmpty();
+            }
+        }
     }
 }
