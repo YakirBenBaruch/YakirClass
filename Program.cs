@@ -90,6 +90,9 @@ namespace Yakir
 
             //מחסנית
             //StackPractice.Run();
+
+            //תור
+            QueueTest.Run();
         }
     }
 }

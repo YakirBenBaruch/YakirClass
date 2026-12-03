@@ -43,5 +43,35 @@ namespace Yakir
                 this.lest = this.lest.GetNext();
             }
         }
+
+        public T Remove()
+        {
+            Node<T> temp = this.first;
+            this.first = temp.GetNext();
+            temp.SetNext(null);
+            if (this.first == null)
+            {
+                this.lest = null;
+            }
+
+            return temp.GetValue();
+        }
+
+        public override string ToString()
+        {
+            string str = "[";
+            Node<T> temp = this.first;
+            if (temp != null)
+            {
+                while (temp.GetNext() != null)
+                {
+                    str += temp.GetValue().ToString() + ",";
+                    temp = temp.GetNext();
+                }
+                str += temp.GetValue().ToString();
+            }
+            str += "]";
+            return str;
+        }
     }
 }
